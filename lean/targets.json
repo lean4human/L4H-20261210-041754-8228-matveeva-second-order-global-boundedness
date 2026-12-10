@@ -24,6 +24,30 @@
           "value": "本题检验在该参数非零时，能否仅凭递推系数排除所有有理初值所产生解的全局有界性。"
         }
       },
+      "review": {
+        "boundary_cases": "Indices zero and one are free initial values, recurrence begins at two, scaling begins at one, and the convergence disk is open. Values b0 = 0 and b0 = −1 remain allowed.",
+        "correspondence": {
+          "conclusion": "The fixed proposition asserts the implication from nonvanishing to failure of global boundedness for every such sequence.",
+          "correspondence": "The coefficient inequality becomes the polynomial nonvanishing in the target by multiplying by nonzero a1. Rational equality to an integer cast and complex summability implement the two source definitions.",
+          "definitions": "Definitions 1.4 and 1.5 on page 4 specify a nonzero integer scaling from index one and positive complex convergence radius for the full series.",
+          "hypotheses": "The parameters are rational, a1 and a2 are nonzero, b0 avoids integers at most minus two, and the rational sequence obeys (4.1) for all n at least two.",
+          "reviewer": "site-review-_KvdqNQdjoNOydkKyx54KoeMmeBFcb2tn19h89rRV-s",
+          "scope": "This formalization covers the literal second-order coefficient question in (4.1) and Section 7. Conjecture 4.1 and the classification in the exponent-zero branch are independent questions.",
+          "source_statement": "ArXiv v1 Section 4.2, page 12, introduces (4.1) and the open nonvanishing question. Section 7, page 29, states its explicit coefficient inequality."
+        },
+        "dependencies": "The frozen target imports Mathlib.Analysis.SpecificLimits.Normed and Mathlib.Analysis.Complex.Basic. It defines its own predicates. The disproof file separately cites the fixed TrureTuring declaration.",
+        "domains": "The coefficients and both initial values are rational, the scaling constant is an integer, and the convergence statement uses real radii and complex arguments.",
+        "evidence": {
+          "audit_sha256": "9350d5916b5394458cc0c0d796ac32e1f2cf5aedd7775ec5a44975d7cb65252d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6d37b84e535b7d78b70fc4ff2e1be93d1dcd643f104f2cddeae8e40089293b1a"
+        },
+        "nonvacuity": "The allowed b0 values make every leading coefficient n + b0 nonzero for n at least two, which determines a solution for every rational initial pair. The pinned example satisfies the nonvanishing premise with nonzero initial data.",
+        "preparer": "site-publication-38e22d56311b0d1083098df34c5186d4ae65abfe",
+        "reviewer": "site-review-_KvdqNQdjoNOydkKyx54KoeMmeBFcb2tn19h89rRV-s",
+        "source_sha256": "7cc9f6bba6d23122cb4548c737727849044310323b512e3c2f792c69cadfe6fc",
+        "target_digest": "14f86de9a8c2db1dab9f9a65d7a1dde0ba240ef1f47eacaf75d8953df2905a6d"
+      },
       "source": {
         "authors": [
           "Anastasia Matveeva"
@@ -34,7 +58,7 @@
         "revision": "38e22d56311b0d1083098df34c5186d4ae65abfe",
         "sha256": "7cc9f6bba6d23122cb4548c737727849044310323b512e3c2f792c69cadfe6fc"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "14f86de9a8c2db1dab9f9a65d7a1dde0ba240ef1f47eacaf75d8953df2905a6d"
     }
   }
