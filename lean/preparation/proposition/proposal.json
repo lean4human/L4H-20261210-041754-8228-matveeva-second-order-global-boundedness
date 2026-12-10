@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a_1,a_2,b_0,b_1,b_2\\in\\mathbb{Q}$ satisfy $a_1a_2\\ne0$ and $b_0\\notin\\{-2,-3,\\ldots\\}$.",
+      "id": "rational-parameters",
+      "lean_fragment": "∀ a1 a2 b0 b1 b2 : ℚ,\n    a1 ≠ 0 → a2 ≠ 0 →\n    (∀ n : ℕ, 2 ≤ n → b0 ≠ -(n : ℚ)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $(s_n)_{n\\ge0}$ be any rational sequence satisfying\n$$\n(n+b_0)s_n+(a_1n+b_1)s_{n-1}+(a_2n+b_2)s_{n-2}=0\n\\qquad(n\\ge2).\n$$",
+      "id": "recurrence",
+      "lean_fragment": "∀ s : ℕ → ℚ,\n      (∀ n : ℕ, 2 ≤ n →\n        ((n : ℚ) + b0) * s n +\n          (a1 * (n : ℚ) + b1) * s (n - 1) +\n          (a2 * (n : ℚ) + b2) * s (n - 2) = 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The initial values $s_0,s_1$ may be any rational numbers.",
+      "id": "initial-values",
+      "lean_fragment": "∀ s : ℕ → ℚ,\n      (∀ n : ℕ, 2 ≤ n →\n        ((n : ℚ) + b0) * s n +\n          (a1 * (n : ℚ) + b1) * s (n - 1) +\n          (a2 * (n : ℚ) + b2) * s (n - 2) = 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Global boundedness means that some nonzero integer $C$ satisfies $C^n s_n\\in\\mathbb{Z}$ for every $n\\ge1$,",
+      "id": "integer-scaling",
+      "lean_fragment": "def matveevaIntegralScaling (s : ℕ → ℚ) : Prop :=\n  ∃ C : ℤ, C ≠ 0 ∧ ∀ n : ℕ, 1 ≤ n →\n    ∃ k : ℤ, (C : ℚ) ^ n * s n = (k : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and that some real $R>0$ makes the full complex series $\\sum_{n=0}^{\\infty}s_nz^n$ converge for every $z\\in\\mathbb{C}$ with $|z|<R$.",
+      "id": "positive-radius",
+      "lean_fragment": "def matveevaPositiveComplexRadius (s : ℕ → ℚ) : Prop :=\n  ∃ R : ℝ, 0 < R ∧ ∀ z : ℂ, ‖z‖ < R →\n    Summable (fun n : ℕ => (s n : ℂ) * z ^ n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Since $a_1\\ne0$, the displayed nonvanishing condition is equivalent to $b_2\\ne(2a_2b_1-a_1a_2b_0)/a_1$, the condition in §7.",
+      "id": "coefficient-inequality",
+      "lean_fragment": "a1 * a2 * b0 + a1 * b2 - 2 * a2 * b1 ≠ 0 →\n      ¬ matveevaGloballyBounded s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $a_1a_2b_0+a_1b_2-2a_2b_1\\ne0$, must the generating series $S(x)=\\sum_{n\\ge0}s_nx^n$ fail to be globally bounded?",
+      "id": "global-boundedness-conclusion",
+      "lean_fragment": "a1 * a2 * b0 + a1 * b2 - 2 * a2 * b1 ≠ 0 →\n      ¬ matveevaGloballyBounded s",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-38e22d56311b0d1083098df34c5186d4ae65abfe",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target states the universal implication with the original recurrence and both global-boundedness conditions. The cited TrureTuring counterexample resolves this implication in the negative.",
+      "credit": "Anastasia Matveeva posed the question in Section 4.2 and restated its coefficient condition in Section 7 of arXiv:2511.02121v1. TrureTuring supplied the formal disproof in the cited declaration.",
+      "motivation": "Matveeva asks whether a coefficient inequality in a second-order recurrence forces failure of global boundedness for every rational solution.",
+      "statement": "Let $a_1,a_2,b_0,b_1,b_2\\in\\mathbb{Q}$ satisfy $a_1a_2\\ne0$ and $b_0\\notin\\{-2,-3,\\ldots\\}$. Let $(s_n)_{n\\ge0}$ be any rational sequence satisfying\n$$\n(n+b_0)s_n+(a_1n+b_1)s_{n-1}+(a_2n+b_2)s_{n-2}=0\n\\qquad(n\\ge2).\n$$\nIf $a_1a_2b_0+a_1b_2-2a_2b_1\\ne0$, must the generating series $S(x)=\\sum_{n\\ge0}s_nx^n$ fail to be globally bounded?",
+      "title": "Matveeva’s Global Boundedness Question for Second-Order Recurrences"
+    },
+    "zh": {
+      "contribution": "冻结目标保留原递推、所有有理初值以及全局有界性的两个条件。所引 TrureTuring 声明给出该全称命题的反例。",
+      "credit": "Anastasia Matveeva 在 arXiv:2511.02121v1 第 4.2 节提出问题，并在第 7 节明确给出系数不等式。所引形式化否证由 TrureTuring 团队提供。",
+      "motivation": "Matveeva 询问二阶递推的系数满足给定不等式时，任意有理解的生成级数是否都会失去全局有界性。",
+      "statement": "设 $a_1,a_2,b_0,b_1,b_2\\in\\mathbb{Q}$，满足 $a_1a_2\\ne0$ 且 $b_0\\notin\\{-2,-3,\\ldots\\}$。设 $(s_n)_{n\\ge0}$ 是任意满足下式的有理数列。\n$$\n(n+b_0)s_n+(a_1n+b_1)s_{n-1}+(a_2n+b_2)s_{n-2}=0\n\\qquad(n\\ge2).\n$$\n若 $a_1a_2b_0+a_1b_2-2a_2b_1\\ne0$，则生成级数 $S(x)=\\sum_{n\\ge0}s_nx^n$ 是否一定不具备全局有界性？",
+      "title": "Matveeva 关于二阶递推全局有界性的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-041754-8228-matveeva-second-order-global-boundedness",
+  "review_scope": {
+    "boundary_cases": "Indices zero and one are free initial values, recurrence begins at two, scaling begins at one, and the convergence disk is open. Values b0 = 0 and b0 = −1 remain allowed.",
+    "correspondence": {
+      "conclusion": "The fixed proposition asserts the implication from nonvanishing to failure of global boundedness for every such sequence.",
+      "correspondence": "The coefficient inequality becomes the polynomial nonvanishing in the target by multiplying by nonzero a1. Rational equality to an integer cast and complex summability implement the two source definitions.",
+      "definitions": "Definitions 1.4 and 1.5 on page 4 specify a nonzero integer scaling from index one and positive complex convergence radius for the full series.",
+      "hypotheses": "The parameters are rational, a1 and a2 are nonzero, b0 avoids integers at most minus two, and the rational sequence obeys (4.1) for all n at least two.",
+      "reviewer": "site-review-_KvdqNQdjoNOydkKyx54KoeMmeBFcb2tn19h89rRV-s",
+      "scope": "This formalization covers the literal second-order coefficient question in (4.1) and Section 7. Conjecture 4.1 and the classification in the exponent-zero branch are independent questions.",
+      "source_statement": "ArXiv v1 Section 4.2, page 12, introduces (4.1) and the open nonvanishing question. Section 7, page 29, states its explicit coefficient inequality."
+    },
+    "dependencies": "The frozen target imports Mathlib.Analysis.SpecificLimits.Normed and Mathlib.Analysis.Complex.Basic. It defines its own predicates. The disproof file separately cites the fixed TrureTuring declaration.",
+    "domains": "The coefficients and both initial values are rational, the scaling constant is an integer, and the convergence statement uses real radii and complex arguments.",
+    "nonvacuity": "The allowed b0 values make every leading coefficient n + b0 nonzero for n at least two, which determines a solution for every rational initial pair. The pinned example satisfies the nonvanishing premise with nonzero initial data.",
+    "preparer": "site-publication-38e22d56311b0d1083098df34c5186d4ae65abfe",
+    "reviewer": "site-review-_KvdqNQdjoNOydkKyx54KoeMmeBFcb2tn19h89rRV-s",
+    "source_sha256": "7cc9f6bba6d23122cb4548c737727849044310323b512e3c2f792c69cadfe6fc",
+    "target_digest": "14f86de9a8c2db1dab9f9a65d7a1dde0ba240ef1f47eacaf75d8953df2905a6d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Anastasia Matveeva"
+    ],
+    "locator": "§4.2, p. 12, Eq. (4.1) and the paragraph after the general generating-function formula. §7, p. 29, first paragraph, states the coefficient condition explicitly. Global boundedness is defined in §1, p. 4, Definitions 1.4–1.5.",
+    "path": "README.md",
+    "prior_credit": "Matveeva poses the question in arXiv v1. The cited TrureTuring declaration refutes the universal assertion with the nonzero sequence sₙ = n + 1 and (a₁, a₂, b₀, b₁, b₂) = (−3, 2, 1, −1, 1). It certifies both integral scaling and convergence on a positive-radius complex disk.",
+    "revision": "38e22d56311b0d1083098df34c5186d4ae65abfe",
+    "sha256": "7cc9f6bba6d23122cb4548c737727849044310323b512e3c2f792c69cadfe6fc"
+  },
+  "source_digest": "7cc9f6bba6d23122cb4548c737727849044310323b512e3c2f792c69cadfe6fc",
+  "sources": {
+    "README.md": {
+      "sha256": "7cc9f6bba6d23122cb4548c737727849044310323b512e3c2f792c69cadfe6fc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecificLimits.Normed\nimport Mathlib.Analysis.Complex.Basic\n\ndef matveevaIntegralScaling (s : ℕ → ℚ) : Prop :=\n  ∃ C : ℤ, C ≠ 0 ∧ ∀ n : ℕ, 1 ≤ n →\n    ∃ k : ℤ, (C : ℚ) ^ n * s n = (k : ℚ)\n\ndef matveevaPositiveComplexRadius (s : ℕ → ℚ) : Prop :=\n  ∃ R : ℝ, 0 < R ∧ ∀ z : ℂ, ‖z‖ < R →\n    Summable (fun n : ℕ => (s n : ℂ) * z ^ n)\n\ndef matveevaGloballyBounded (s : ℕ → ℚ) : Prop :=\n  matveevaIntegralScaling s ∧ matveevaPositiveComplexRadius s\n\ndef wishpool_target_prop : Prop :=\n  ∀ a1 a2 b0 b1 b2 : ℚ,\n    a1 ≠ 0 → a2 ≠ 0 →\n    (∀ n : ℕ, 2 ≤ n → b0 ≠ -(n : ℚ)) →\n    ∀ s : ℕ → ℚ,\n      (∀ n : ℕ, 2 ≤ n →\n        ((n : ℚ) + b0) * s n +\n          (a1 * (n : ℚ) + b1) * s (n - 1) +\n          (a2 * (n : ℚ) + b2) * s (n - 2) = 0) →\n      a1 * a2 * b0 + a1 * b2 - 2 * a2 * b1 ≠ 0 →\n      ¬ matveevaGloballyBounded s\n",
+    "state": "preparing",
+    "target_digest": "14f86de9a8c2db1dab9f9a65d7a1dde0ba240ef1f47eacaf75d8953df2905a6d"
+  },
+  "target_id": "proposition"
+}
