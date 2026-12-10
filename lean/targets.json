@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-041754-8228-matveeva-second-order-global-boundedness",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a_1,a_2,b_0,b_1,b_2\\in\\mathbb{Q}$ satisfy $a_1a_2\\ne0$ and $b_0\\notin\\{-2,-3,\\ldots\\}$. Let $(s_n)_{n\\ge0}$ be any rational sequence satisfying\n$$\n(n+b_0)s_n+(a_1n+b_1)s_{n-1}+(a_2n+b_2)s_{n-2}=0\n\\qquad(n\\ge2).\n$$\nIf $a_1a_2b_0+a_1b_2-2a_2b_1\\ne0$, must the generating series $S(x)=\\sum_{n\\ge0}s_nx^n$ fail to be globally bounded?",
+          "title": "Matveeva’s Global Boundedness Question for Second-Order Recurrences",
+          "value": "The question tests whether the recurrence coefficients alone can rule out global boundedness for every rational initial pair in the nonvanishing case."
+        },
+        "zh": {
+          "statement": "设 $a_1,a_2,b_0,b_1,b_2\\in\\mathbb{Q}$，满足 $a_1a_2\\ne0$ 且 $b_0\\notin\\{-2,-3,\\ldots\\}$。设 $(s_n)_{n\\ge0}$ 是任意满足下式的有理数列。\n$$\n(n+b_0)s_n+(a_1n+b_1)s_{n-1}+(a_2n+b_2)s_{n-2}=0\n\\qquad(n\\ge2).\n$$\n若 $a_1a_2b_0+a_1b_2-2a_2b_1\\ne0$，则生成级数 $S(x)=\\sum_{n\\ge0}s_nx^n$ 是否一定不具备全局有界性？",
+          "title": "Matveeva 关于二阶递推全局有界性的问题",
+          "value": "本题检验在该参数非零时，能否仅凭递推系数排除所有有理初值所产生解的全局有界性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Anastasia Matveeva"
+        ],
+        "locator": "§4.2, p. 12, Eq. (4.1) and the paragraph after the general generating-function formula. §7, p. 29, first paragraph, states the coefficient condition explicitly. Global boundedness is defined in §1, p. 4, Definitions 1.4–1.5.",
+        "path": "README.md",
+        "prior_credit": "Matveeva poses the question in arXiv v1. The cited TrureTuring declaration refutes the universal assertion with the nonzero sequence sₙ = n + 1 and (a₁, a₂, b₀, b₁, b₂) = (−3, 2, 1, −1, 1). It certifies both integral scaling and convergence on a positive-radius complex disk.",
+        "revision": "38e22d56311b0d1083098df34c5186d4ae65abfe",
+        "sha256": "7cc9f6bba6d23122cb4548c737727849044310323b512e3c2f792c69cadfe6fc"
+      },
+      "state": "preparing",
+      "target_digest": "14f86de9a8c2db1dab9f9a65d7a1dde0ba240ef1f47eacaf75d8953df2905a6d"
+    }
+  }
 }
