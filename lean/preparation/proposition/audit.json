@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The recurrence does not divide by n + b0 at indices zero or one, so b0 may equal zero or minus one.",
+      "clause": "rational-parameters",
+      "conclusion": "These implications establish the domain of the universal assertion about global boundedness under the additional coefficient condition.",
+      "definitions": "Over the rational field the manuscript condition that a1 times a2 is nonzero is equivalent to each factor being nonzero.",
+      "dependencies": "The parameter translation uses the rational field and the natural-to-rational coercion in the index exclusion.",
+      "hypotheses": "The excluded values for b0 are exactly the negative integers at most minus two, as specified in Section 4.2.",
+      "nonvacuity": "The pinned example uses a1 = −3, a2 = 2 and b0 = 1, which meet all three restrictions and admit rational solutions.",
+      "quantifiers": "All five parameters range over the rationals, and the exclusion on b0 applies at every natural recurrence index starting at two.",
+      "scope_and_credit": "The parameter domain is Matveeva’s in arXiv v1 Section 4.2, page 12, at equation (4.1).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 2 the initial pair supplies s(1) and s(0). The guard gives both predecessors their ordinary values under natural subtraction.",
+      "clause": "recurrence",
+      "conclusion": "A sequence satisfying the all-index recurrence enters the conditional conclusion about its generating series.",
+      "definitions": "The rational cast of n is used in the coefficients. Sequence subscripts are the natural indices n, n minus one and n minus two.",
+      "dependencies": "The recurrence uses rational arithmetic and natural subtraction, and the index guard gives the intended interpretation of both shifted indices.",
+      "hypotheses": "All three terms are taken with plus signs on the left of the homogeneous equation, with coefficients exactly as in (4.1).",
+      "nonvacuity": "The source recurrence determines a rational next term at every step because the retained b0 exclusion makes n + b0 nonzero.",
+      "quantifiers": "The target takes every sequence from natural indices to rational values, and the recurrence must hold for every natural n at least two.",
+      "scope_and_credit": "Matveeva gives the recurrence and initial indices in Section 4.2, equation (4.1) and the recurrence input immediately below it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both zero initial values are allowed. The pinned upstream result uses the distinct initial values one and two.",
+      "clause": "initial-values",
+      "conclusion": "The global-boundedness assertion concerns every such solution for each admissible rational coefficient tuple.",
+      "definitions": "The initial values are s(0) and s(1), the first two evaluations of the natural-indexed rational sequence.",
+      "dependencies": "The equivalence with arbitrary initial pairs uses (4.1) and invertibility of n + b0 at each guarded index.",
+      "hypotheses": "The recurrence begins at two and the coefficient n + b0 never vanishes there, so neither initial value is prescribed by the recurrence.",
+      "nonvacuity": "Solving each recurrence equation for the next coefficient produces a rational solution for any initial pair.",
+      "quantifiers": "Quantifying over all rational sequences satisfying the recurrence covers the unique sequence associated with every rational initial pair.",
+      "scope_and_credit": "Matveeva leaves the initial conditions unspecified on page 12 and states uniqueness from the pair on page 13.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Scaling starts at one because Definition 1.4 subtracts the constant coefficient before asking for an integral series.",
+      "clause": "integer-scaling",
+      "conclusion": "This clause implements almost integrality, the first conjunct of global boundedness in Definition 1.5.",
+      "definitions": "Equality in the rationals to an integer cast expresses membership of the scaled coefficient in the integers.",
+      "dependencies": "The clause uses integer-to-rational coercion, natural powers and the coefficient form of Definition 1.4.",
+      "hypotheses": "The sequence coefficients are rational. Almost integrality also requires that C be an integer distinct from zero.",
+      "nonvacuity": "An integer-valued rational sequence admits C = 1 with each integer coefficient supplying the witness at that index.",
+      "quantifiers": "A single nonzero integer C precedes the universal positive index n. The integer witness k is allowed to depend on that index.",
+      "scope_and_credit": "Matveeva’s Definition 1.4 on page 4 explicitly gives this equivalent positive-index formulation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant term is included at index zero, and the strict disk inequality imposes no condition on the circle of radius R.",
+      "clause": "positive-radius",
+      "conclusion": "This clause implements the positive complex radius of convergence, the second conjunct of global boundedness.",
+      "definitions": "The complex norm is the modulus, and Summable over the natural indices expresses convergence of the complex series with the rational coefficients cast to complex numbers.",
+      "dependencies": "Mathlib supplies the complex norm, rational coercion and Summable for naturally indexed series.",
+      "hypotheses": "The radius is strictly positive and the point is strictly within the disk. The summand uses the full sequence.",
+      "nonvacuity": "The pinned declaration supplies a witness with radius one, covering every complex point of modulus strictly below one.",
+      "quantifiers": "One positive real radius works for every complex point in the corresponding open disk centered at zero.",
+      "scope_and_credit": "Matveeva’s Definition 1.5 on page 4 requires a nonzero radius of convergence in the complex numbers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The polynomial-zero case is outside this implication, which leaves the classification in the equality branch as a separate question.",
+      "clause": "coefficient-inequality",
+      "conclusion": "The nonzero polynomial premise is equivalent to the coefficient inequality in Section 7 and gives the same implication.",
+      "definitions": "The polynomial a1 a2 b0 + a1 b2 − 2 a2 b1 is a1 times the difference between b2 and the fraction in Section 7.",
+      "dependencies": "Cross-multiplication is valid in the rationals because the hypothesis a1 ≠ 0 makes the fraction’s denominator invertible.",
+      "hypotheses": "The factor a1 is nonzero by the admissible parameter conditions, so multiplication by it preserves inequality with zero.",
+      "nonvacuity": "The pinned tuple (−3, 2, 1, −1, 1) yields the nonzero value −5 for this polynomial.",
+      "quantifiers": "The inequality is imposed for each rational coefficient tuple and applies to every rational solution of its recurrence.",
+      "scope_and_credit": "The exponent numerator appears on page 12, and Matveeva’s explicit coefficient inequality appears in Section 7 on page 29.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The literal coefficient condition in Section 7 applies without a restriction on initial values or the simplified form of the resulting series.",
+      "clause": "global-boundedness-conclusion",
+      "conclusion": "The target affirms that such a solution fails global boundedness by negating the conjunction from Definitions 1.4 and 1.5.",
+      "definitions": "The two predicates for integer scaling and positive complex radius are conjoined in matveevaGloballyBounded, which uses the coefficients of S(x).",
+      "dependencies": "The conclusion unfolds to the conjunction of the exact integer scaling and complex summability clauses in Target.lean.",
+      "hypotheses": "The solution satisfies equation (4.1) for every required index and the nonzero coefficient condition, with the Section 4.2 parameter restrictions.",
+      "nonvacuity": "The fixed result supplies a nonzero globally bounded solution with admissible parameters, which makes the universal implication false.",
+      "quantifiers": "The implication under the stated coefficient and recurrence conditions is universal over the admissible tuples and all rational solutions.",
+      "scope_and_credit": "Matveeva poses the question on pages 12 and 29 of arXiv v1, and TrureTuring supplies the later disproof of this same assertion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6d37b84e535b7d78b70fc4ff2e1be93d1dcd643f104f2cddeae8e40089293b1a",
+  "repository": "lean4human/L4H-20261210-041754-8228-matveeva-second-order-global-boundedness",
+  "reviewer_operation": "site-review-_KvdqNQdjoNOydkKyx54KoeMmeBFcb2tn19h89rRV-s",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The seven clauses cover the full coefficient domain, all recurrence indices, arbitrary rational initial values, both parts of global boundedness, the equivalent nonvanishing premise and the negative conclusion. The guarded recurrence starts at two and Definition 1.4 starts at one, while Definition 1.5 requires convergence of the series starting at zero. Section 7 fixes the meaning of the exponent condition in the open question on page 12. The registration gives Matveeva credit for posing this question and records the pinned TrureTuring disproof separately.",
+  "source_digest": "7cc9f6bba6d23122cb4548c737727849044310323b512e3c2f792c69cadfe6fc",
+  "target_id": "proposition"
+}
